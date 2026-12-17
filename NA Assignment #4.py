@@ -1,3 +1,19 @@
+"""
+Assignment 4 - Taylor Series ODE Solver
+
+ODE:        dT/dt = -k (T - Ta),   T(0) = T0
+Analytical: T(t)  = Ta + (T0 - Ta) * exp(-k t)
+
+Taylor series method of order p:
+    T_{n+1} = T_n + h*T' + h^2/2! * T'' + ... + h^p/p! * T^(p)
+For this ODE the derivatives are exact and simple:
+    T^(j) = (-k)^j (T - Ta)
+
+Run:   python cooling_taylor_gui.py          (opens the GUI)
+       python cooling_taylor_gui.py --test   (console self-test, no GUI)
+Needs: numpy, matplotlib (tkinter ships with most Python installs)
+"""
+
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
 from decimal import Decimal
